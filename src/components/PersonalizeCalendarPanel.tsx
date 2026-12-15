@@ -95,7 +95,7 @@ export const PersonalizeCalendarPanel: React.FC<PersonalizeCalendarPanelProps> =
   return (
     <section
       aria-label="Personalize Your Calendar"
-      className="rounded-2xl border border-[#DCE3EE] bg-white p-5 shadow-xs sm:p-6"
+      className="studio-card rounded-2xl p-5 sm:p-6"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E6EBF2] pb-4">

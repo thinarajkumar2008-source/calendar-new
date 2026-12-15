@@ -60,7 +60,7 @@ export const YearSelectorBar: React.FC<YearSelectorBarProps> = ({
   return (
     <section
       aria-label="Year Selection"
-      className="rounded-2xl border border-[#DCE3EE] bg-white p-5 shadow-xs sm:p-6"
+      className="studio-card rounded-2xl p-5 sm:p-6"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         {/* Title & Leap Year Status */}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -52,34 +53,46 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0B1528]">
-      <Navbar activePage={activePage} onNavigate={setActivePage} />
-      <main className="flex-1">
-        {activePage === 'home' && <HomePage onNavigate={setActivePage} />}
-        {activePage === 'explore' && (
-          <ExploreCalendarPage
-            onNavigate={setActivePage}
-            onUseLayout={handleUseExploreLayout}
-          />
-        )}
-        {activePage === 'create' && (
-          <CreateCalendarPage
-            initialCalendar={loadedCalendar}
-            onClearLoaded={() => setLoadedCalendar(null)}
-            explorePreset={explorePreset}
-            onClearExplorePreset={() => setExplorePreset(null)}
-          />
-        )}
-        {activePage === 'my-calendars' && (
-          <MyCalendarsPage
-            onNavigate={setActivePage}
-            onOpenCalendar={handleOpenSavedCalendar}
-          />
-        )}
-        {activePage === 'about' && <AboutPage onNavigate={setActivePage} />}
-      </main>
-      <Footer onNavigate={setActivePage} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="calendra-ambient-canvas flex min-h-screen flex-col text-[#20232B]">
+        <Navbar activePage={activePage} onNavigate={setActivePage} />
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePage}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+            >
+              {activePage === 'home' && <HomePage onNavigate={setActivePage} />}
+              {activePage === 'explore' && (
+                <ExploreCalendarPage
+                  onNavigate={setActivePage}
+                  onUseLayout={handleUseExploreLayout}
+                />
+              )}
+              {activePage === 'create' && (
+                <CreateCalendarPage
+                  initialCalendar={loadedCalendar}
+                  onClearLoaded={() => setLoadedCalendar(null)}
+                  explorePreset={explorePreset}
+                  onClearExplorePreset={() => setExplorePreset(null)}
+                />
+              )}
+              {activePage === 'my-calendars' && (
+                <MyCalendarsPage
+                  onNavigate={setActivePage}
+                  onOpenCalendar={handleOpenSavedCalendar}
+                />
+              )}
+              {activePage === 'about' && <AboutPage onNavigate={setActivePage} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+        <Footer onNavigate={setActivePage} />
+      </div>
+    </MotionConfig>
   );
 };
 

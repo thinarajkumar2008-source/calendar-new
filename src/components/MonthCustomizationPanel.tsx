@@ -77,7 +77,7 @@ export const MonthCustomizationPanel: React.FC<MonthCustomizationPanelProps> = (
   return (
     <section
       aria-label={`Independent Customization for ${monthLabel}`}
-      className="rounded-2xl border border-[#DCE3EE] bg-white p-5 shadow-xs sm:p-6"
+      className="studio-card rounded-2xl p-5 sm:p-6"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EBF2] pb-4">

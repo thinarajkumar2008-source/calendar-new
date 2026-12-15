@@ -124,10 +124,19 @@ export const YearCalendarGrid: React.FC<YearCalendarGridProps> = ({
                 >
                   <div>
                     <div className="flex items-baseline gap-1.5">
+                      <span
+                        className="mt-1 h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10"
+                        style={{
+                          backgroundColor: monthTheme
+                            ? monthTheme.accentPrimary
+                            : '#5276D8',
+                        }}
+                        aria-hidden="true"
+                      />
                       <h3
                         className={`${monthTheme?.titleFontClass === 'font-script' ? 'font-script text-2xl leading-none' : 'font-serif text-lg font-bold'}`}
                         style={{
-                          color: monthTheme ? monthTheme.titleColor : '#0B1528',
+                          color: monthTheme ? monthTheme.titleColor : '#20232B',
                         }}
                       >
                         {month.name}
@@ -135,7 +144,7 @@ export const YearCalendarGrid: React.FC<YearCalendarGridProps> = ({
                       <span
                         className="text-xs font-semibold"
                         style={{
-                          color: monthTheme ? monthTheme.yearColor : '#1D4ED8',
+                          color: monthTheme ? monthTheme.yearColor : '#5276D8',
                         }}
                       >
                         {month.year}

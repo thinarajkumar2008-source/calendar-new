@@ -239,6 +239,19 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
         ...prev,
         [activeMonthKey]: entry,
       }));
+      // Ensure a newly applied photograph's detected theme overrides any stale manual theme preset
+      setMonthlyCustomizations((prev) => {
+        const existing = prev[activeMonthKey];
+        if (!existing) return prev;
+        return {
+          ...prev,
+          [activeMonthKey]: {
+            ...existing,
+            themeId: undefined,
+            customColors: undefined,
+          },
+        };
+      });
       setStagedUpload(null);
       setStatusMessage(
         `Applied "${entry.fileName}" to ${selectedMonth.name} ${selectedYear} (${activeMonthKey}) · Detected Theme: ${analysis.detectedThemeLabel}.`
@@ -472,24 +485,24 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
   }).length;
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-[#F4F6F9] py-8 sm:py-12">
+    <div className="min-h-[calc(100vh-5rem)] py-8 sm:py-12">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
         {/* Studio Header */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="no-print flex flex-col justify-between gap-4 border-b border-[#DCE3EE] pb-6 md:flex-row md:items-end"
+          transition={{ duration: 0.3 }}
+          className="no-print flex flex-col justify-between gap-4 border-b border-[#E8E5DF] pb-6 md:flex-row md:items-end"
         >
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A24D]/40 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E6D23]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C8A24D]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/45 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E6D23] shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#C5A46D]" />
               Calendra Creation Studio
             </div>
-            <h1 className="mt-3 font-serif text-3xl font-bold text-[#0B1528] sm:text-4xl">
+            <h1 className="mt-3 font-serif text-3xl font-bold text-[#20232B] sm:text-4xl">
               Create Your Personalized Calendar
             </h1>
-            <p className="mt-1.5 text-sm text-[#5F6C82]">
+            <p className="mt-1.5 text-sm text-[#737783]">
               Customize every single month independently — photograph, theme, colors, subtitle, typography, decorations, and calendar design.
             </p>
           </div>
@@ -504,14 +517,14 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
                 setHasCustomTitle(true);
               }}
               placeholder="Calendar name..."
-              className="w-44 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0B1528] shadow-xs focus:border-[#1D4ED8] focus:outline-none sm:w-52"
+              className="w-44 rounded-xl border border-[#E8E5DF] bg-white px-3.5 py-2 text-xs font-semibold text-[#20232B] shadow-2xs focus:border-[#5276D8] focus:outline-none sm:w-52"
             />
 
             <button
               type="button"
               onClick={handleSaveCalendar}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition-all hover:bg-[#0B1528] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#5276D8] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#20232B] disabled:opacity-60"
             >
               <Save className="h-3.5 w-3.5" />
               {isSaving ? 'SAVING...' : 'SAVE CALENDAR'}
@@ -520,9 +533,9 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
             <button
               type="button"
               onClick={() => setYearPreviewOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B1528] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm ring-1 ring-[#C8A24D]/50 transition-all hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#20232B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-xs ring-1 ring-[#C5A46D]/50 transition-all hover:-translate-y-0.5 hover:bg-[#5276D8]"
             >
-              <Eye className="h-4 w-4 text-[#D8B768]" />
+              <Eye className="h-4 w-4 text-[#C5A46D]" />
               PREVIEW MY COMPLETE YEAR
             </button>
           </div>
@@ -536,16 +549,16 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               role="status"
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#1D4ED8]/30 bg-[#EFF6FF] px-4 py-3 text-xs font-medium text-[#0B1528]"
+              className="flex items-start justify-between gap-3 rounded-xl border border-[#5276D8]/30 bg-[#EEF2FC] px-4 py-3 text-xs font-medium text-[#20232B]"
             >
-              <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
-                {statusMessage}
+              <span className="flex min-w-0 flex-1 items-start gap-2 break-words">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5276D8]" />
+                <span className="min-w-0 break-all sm:break-words">{statusMessage}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setStatusMessage(null)}
-                className="text-[11px] font-semibold text-[#1D4ED8] hover:underline"
+                className="shrink-0 text-[11px] font-semibold text-[#5276D8] hover:underline"
               >
                 Dismiss
               </button>
@@ -642,13 +655,13 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
 
           {/* Right Studio Column: Preview + Independent Customization + Analysis */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
-            <section className="rounded-2xl border border-[#DCE3EE] bg-white p-5 shadow-xs sm:p-7">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <section className="studio-card rounded-3xl p-5 sm:p-7">
+              <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D4ED8]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5276D8]">
                     Calendar Preview · {activeMonthKey}
                   </span>
-                  <h2 className="mt-0.5 font-serif text-xl font-bold text-[#0B1528]">
+                  <h2 className="mt-0.5 font-serif text-xl font-bold text-[#20232B]">
                     {selectedMonth.name} {selectedYear} — Landscape Preview
                   </h2>
                 </div>
@@ -656,8 +669,8 @@ export const CreateCalendarPage: React.FC<CreateCalendarPageProps> = ({
                 <span
                   className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${
                     activeDynamicTheme
-                      ? 'border-[#1D4ED8]/35 bg-[#EFF6FF] text-[#1D4ED8]'
-                      : 'border-[#C8A24D]/40 bg-[#F9F3E3] text-[#8E6D23]'
+                      ? 'border-[#5276D8]/35 bg-[#EEF2FC] text-[#5276D8]'
+                      : 'border-[#C5A46D]/45 bg-[#F7F1E5] text-[#8E6D23]'
                   }`}
                 >
                   {activeDynamicTheme

@@ -59,42 +59,42 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
   const sampleSaved = SAMPLE_CALENDARS[0];
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-[#F4F6F9] py-10 sm:py-14">
+    <div className="min-h-[calc(100vh-5rem)] py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#DCE3EE] pb-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#E8E5DF] pb-6 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A24D]/40 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E6D23]">
-              <FolderHeart className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/45 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8E6D23] shadow-2xs">
+              <FolderHeart className="h-3.5 w-3.5 text-[#5276D8]" />
               Personal Archive · IndexedDB
             </div>
-            <h1 className="mt-3 font-serif text-3xl font-bold text-[#0B1528] sm:text-4xl">
+            <h1 className="mt-3 font-serif text-3xl font-bold text-[#20232B] sm:text-4xl">
               My Calendars
             </h1>
-            <p className="mt-1.5 text-sm text-[#5F6C82]">
-              Saved calendars remain securely stored in your browser via IndexedDB across refreshes.
+            <p className="mt-1.5 text-sm text-[#737783]">
+              Your saved yearly calendar remains stored locally in your browser via IndexedDB across refreshes.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigate('create')}
-            className="inline-flex items-center gap-2 self-start rounded-full bg-[#0B1528] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-sm ring-1 ring-[#C8A24D]/40 transition-colors hover:bg-[#1D4ED8] sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-[#20232B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-xs ring-1 ring-[#C5A46D]/45 transition-colors hover:bg-[#5276D8] sm:self-auto"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#D8B768]" />
-            CREATE MY CALENDAR
+            <Sparkles className="h-3.5 w-3.5 text-[#C5A46D]" />
+            CREATE YOUR CALENDAR
           </button>
         </div>
 
         {statusNote && (
           <div
             role="status"
-            className="mt-5 flex items-center justify-between rounded-xl border border-[#1D4ED8]/30 bg-[#EFF6FF] px-4 py-3 text-xs font-medium text-[#0B1528]"
+            className="mt-5 flex items-center justify-between rounded-xl border border-[#5276D8]/30 bg-[#EEF2FC] px-4 py-3 text-xs font-medium text-[#20232B]"
           >
             <span>{statusNote}</span>
             <button
               type="button"
               onClick={() => setStatusNote(null)}
-              className="text-[11px] font-semibold text-[#1D4ED8] hover:underline"
+              className="text-[11px] font-semibold text-[#5276D8] hover:underline"
             >
               Dismiss
             </button>
@@ -102,40 +102,40 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
         )}
 
         {loading ? (
-          <div className="mt-12 rounded-2xl border border-[#DCE3EE] bg-white p-10 text-center text-sm text-[#5F6C82]">
+          <div className="studio-card mt-12 rounded-2xl p-10 text-center text-sm text-[#737783]">
             Loading saved calendars from IndexedDB...
           </div>
         ) : savedCalendars.length === 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.35 }}
             className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center"
           >
-            <div className="min-w-0 rounded-3xl border border-[#DCE3EE] bg-white p-7 shadow-xs lg:col-span-5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D4ED8]">
+            <div className="studio-card min-w-0 rounded-3xl p-7 lg:col-span-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5276D8]">
                 Ready To Begin
               </span>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-[#0B1528]">
+              <h2 className="mt-2 font-serif text-2xl font-bold text-[#20232B]">
                 Start Your First Story Collection
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#5F6C82]">
+              <p className="mt-3 text-sm leading-relaxed text-[#737783]">
                 You haven&apos;t saved a personalized calendar yet. Open the Create
                 Calendar studio, personalize your months, and click{' '}
-                <span className="font-semibold text-[#0B1528]">Save Calendar</span> to keep it here permanently.
+                <span className="font-semibold text-[#20232B]">Save Calendar</span> to keep it here.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('create')}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#0B1528]"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#5276D8] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#20232B]"
               >
                 Open Create Studio
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="min-w-0 rounded-3xl border border-[#DCE3EE] bg-white p-5 shadow-xs lg:col-span-7">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#5F6C82]">
+            <div className="studio-card min-w-0 rounded-3xl p-5 lg:col-span-7">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#737783]">
                 Sample Saved Edition Preview
               </p>
               <LandscapeCalendarCard
@@ -158,7 +158,6 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
               const photoCount = Object.keys(record.monthlyPhotos).length;
               const customCount = Object.keys(record.monthlyCustomizations).length;
 
-              // Pick best cover month to display in the preview card
               const previewMonth =
                 cal.months.find((m) =>
                   Boolean(record.monthlyPhotos[getMonthKey(record.year, m.monthIndex)])
@@ -168,7 +167,7 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
                     record.monthlyCustomizations[getMonthKey(record.year, m.monthIndex)]
                   )
                 ) ??
-                cal.months[5]; // Default June
+                cal.months[5];
 
               const previewKey = getMonthKey(record.year, previewMonth.monthIndex);
               const previewPhoto = record.monthlyPhotos[previewKey];
@@ -191,18 +190,18 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
                   key={record.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="min-w-0 flex flex-col rounded-3xl border border-[#DCE3EE] bg-white p-5 shadow-xs transition-all hover:border-[#C8A24D]/70 hover:shadow-md sm:p-6"
+                  className="studio-card min-w-0 flex flex-col rounded-3xl p-5 transition-all hover:border-[#C5A46D]/70 hover:shadow-md sm:p-6"
                 >
                   <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1D4ED8]">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5276D8]">
                         {record.year} Edition · {photoCount} Photo
                         {photoCount === 1 ? '' : 's'} · {customCount} Styled
                       </span>
-                      <h2 className="mt-1 font-serif text-2xl font-bold text-[#0B1528]">
+                      <h2 className="mt-1 font-serif text-2xl font-bold text-[#20232B]">
                         {record.title}
                       </h2>
-                      <p className="text-[11px] text-[#5F6C82]">
+                      <p className="text-[11px] text-[#737783]">
                         Last saved: {new Date(record.updatedAt).toLocaleString()}
                       </p>
                     </div>
@@ -211,7 +210,7 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
                       type="button"
                       onClick={() => handleDelete(record)}
                       aria-label={`Delete ${record.title}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#DCE3EE] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-red-600 transition-colors hover:border-red-200 hover:bg-red-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E8E5DF] bg-[#F8F7F4] px-3 py-1.5 text-[11px] font-semibold text-red-600 transition-colors hover:border-red-200 hover:bg-red-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -233,19 +232,19 @@ export const MyCalendarsPage: React.FC<MyCalendarsPageProps> = ({
                     compact
                   />
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#E6EBF2] pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#E8E5DF] pt-4">
                     <button
                       type="button"
                       onClick={() => onOpenCalendar(record)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0B1528] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#20232B] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5276D8]"
                     >
-                      <FolderOpen className="h-3.5 w-3.5 text-[#D8B768]" />
+                      <FolderOpen className="h-3.5 w-3.5 text-[#C5A46D]" />
                       Reopen Calendar
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenCalendar(record)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#1D4ED8] bg-white px-4 py-2.5 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#EFF6FF]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#5276D8] bg-white px-4 py-2.5 text-xs font-semibold text-[#5276D8] transition-colors hover:bg-[#EEF2FC]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit Calendar
