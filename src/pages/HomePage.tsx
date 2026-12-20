@@ -24,18 +24,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div>
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-[#E8E5DF]">
-        {/* Subtle Editorial Ambient Shapes */}
+        {/* Subtle Ivory + Champagne + Soft Blue Ambient Shapes */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-20 h-96 w-96 rounded-full bg-[#8A75D6]/[0.08] blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-20 h-96 w-96 rounded-full bg-[#7BA0EC]/[0.12] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-32 h-80 w-80 rounded-full bg-[#C5A46D]/[0.12] blur-3xl"
+          className="pointer-events-none absolute -left-24 top-32 h-80 w-80 rounded-full bg-[#D8BC89]/[0.18] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-[#5276D8]/[0.06] blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-16 h-64 w-64 -translate-x-1/2 rounded-full bg-[#5276D8]/[0.07] blur-3xl"
         />
 
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8 lg:pt-16">
@@ -128,7 +128,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="relative rounded-3xl border border-[#E8E5DF]/80 bg-white/60 p-2.5 shadow-[0_28px_70px_-28px_rgba(32,35,43,0.22)] backdrop-blur-xs sm:p-3.5">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] bg-gradient-to-tr from-[#C5A46D]/18 via-[#8A75D6]/12 to-[#5276D8]/14 blur-2xl"
+                className="pointer-events-none absolute -inset-4 -z-10 rounded-[32px] bg-gradient-to-tr from-[#D4B886]/24 via-[#FAF9F5]/40 to-[#7BA0EC]/20 blur-2xl"
               />
               <LandscapeCalendarCard
                 month={featured.month}

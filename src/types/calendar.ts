@@ -1,4 +1,29 @@
-export type NavPage = 'home' | 'explore' | 'create' | 'my-calendars' | 'about';
+export type NavPage =
+  | 'home'
+  | 'explore'
+  | 'create'
+  | 'my-calendars'
+  | 'about'
+  | 'login'
+  | 'register'
+  | 'account';
+
+export interface UserSessionInfo {
+  id: string;
+  userAgent: string | null;
+  expiresAt: string;
+  createdAt: string;
+  isCurrent: boolean;
+}
+
+export interface AuthUser {
+  id: string;
+  fullName: string;
+  email: string;
+  emailVerified: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface CalendarColorProfile {
   titleColor: string;

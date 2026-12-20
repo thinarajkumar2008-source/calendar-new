@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas-primary: #f8f7f4;
-  --color-canvas-secondary: #f1f0ec;
+  --color-canvas-primary: #faf9f5;
+  --color-canvas-secondary: #f3efe6;
   --color-surface: #ffffff;
   --color-ink-primary: #20232b;
-  --color-ink-secondary: #737783;
-  --color-border-soft: #e8e5df;
-  --color-accent-blue: #5276d8;
-  --color-accent-violet: #8a75d6;
-  --color-accent-gold: #c5a46d;
+  --color-ink-secondary: #6e7380;
+  --color-border-soft: #e9e4da;
+  --color-accent-blue: #4f75d8;
+  --color-accent-soft-blue: #89a7ea;
+  --color-accent-champagne: #c8a76e;
 
-  /* Compatibility aliases mapped into the refined design system */
+  /* Compatibility aliases mapped into Ivory + Champagne + Soft Blue */
   --color-navy-950: #20232b;
   --color-navy-900: #2a2e38;
   --color-navy-800: #373c49;
-  --color-royal-600: #5276d8;
-  --color-royal-500: #6487e3;
-  --color-royal-50: #eef2fc;
-  --color-gold-500: #c5a46d;
-  --color-gold-400: #d4b886;
-  --color-gold-100: #f7f1e5;
-  --color-soft-gray: #f1f0ec;
-  --color-cool-gray: #e8e5df;
-  --color-slate-muted: #737783;
+  --color-royal-600: #4f75d8;
+  --color-royal-500: #698ce2;
+  --color-royal-50: #eef3fc;
+  --color-gold-500: #c8a76e;
+  --color-gold-400: #dcc292;
+  --color-gold-100: #f7f1e3;
+  --color-soft-gray: #f3efe6;
+  --color-cool-gray: #e9e4da;
+  --color-slate-muted: #6e7380;
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -45,14 +45,14 @@
   }
 }
 
-/* Sophisticated Warm Ivory / Champagne / Muted Lavender Ambient Canvas */
+/* Sophisticated Premium Ivory + Warm Champagne + Soft Blue Ambient Canvas */
 .calendra-ambient-canvas {
-  background-color: #f8f7f4;
+  background-color: #faf9f5;
   background-image:
-    radial-gradient(48% 36% at 12% 6%, rgba(197, 164, 109, 0.14) 0%, rgba(197, 164, 109, 0) 70%),
-    radial-gradient(44% 38% at 88% 10%, rgba(138, 117, 214, 0.10) 0%, rgba(138, 117, 214, 0) 72%),
-    radial-gradient(50% 40% at 52% 45%, rgba(82, 118, 216, 0.06) 0%, rgba(82, 118, 216, 0) 75%),
-    linear-gradient(180deg, #faf9f6 0%, #f8f7f4 45%, #f1f0ec 100%);
+    radial-gradient(50% 38% at 10% 6%, rgba(212, 184, 134, 0.20) 0%, rgba(212, 184, 134, 0) 72%),
+    radial-gradient(46% 38% at 90% 8%, rgba(120, 158, 232, 0.14) 0%, rgba(120, 158, 232, 0) 72%),
+    radial-gradient(52% 40% at 50% 48%, rgba(79, 117, 216, 0.06) 0%, rgba(79, 117, 216, 0) 75%),
+    linear-gradient(180deg, #fcfbf8 0%, #f8f6f0 48%, #f2eee4 100%);
 }
 
 /* Ultra-light tactile paper grain (pure CSS gradients, zero heavy assets) */

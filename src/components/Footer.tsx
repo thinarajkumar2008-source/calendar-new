@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="border-t border-[#E8E5DF] bg-[#F1F0EC] text-[#20232B]">
+    <footer className="border-t border-[#E9E4DA] bg-[#F3EFE6] text-[#20232B]">
       <div className="gold-hairline h-px w-full opacity-75" />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3 md:items-start">

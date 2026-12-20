@@ -1,10 +1,22 @@
 # Dependencies
 node_modules/
+server/node_modules/
 
 # Build output
 dist/
 dist-ssr/
+server/dist/
 *.local
+
+# Environment & Local Databases
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+server/data/*.db
+server/data/*.db-*
 
 # Logs
 logs

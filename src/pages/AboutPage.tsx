@@ -80,7 +80,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('create')}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#5276D8] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#8A75D6]"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#4F75D8] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#3B5FBF]"
           >
             CREATE YOUR CALENDAR
             <ArrowRight className="h-4 w-4 text-[#F7F1E5]" />
